@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism Blog — Next.js 14 AdSense Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,900;1,900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0a0a0f;
+  --paper: #fafaf8;
+  --c1: #ff4d6d;
+  --c2: #f9a03f;
+  --c3: #06d6a0;
+  --c4: #118ab2;
+  --c5: #9b5de5;
+  --muted: #6b6876;
+  --border: #e4e2dd;
+  --code-bg: #13121a;
+  --code-text: #e2e0f0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── UTILS ── */
+.mono { font-family: 'DM Mono', monospace; }
+.gradient-text {
+  background: linear-gradient(135deg, var(--c1), var(--c5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── COLOR BAR ── */
+.color-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+}
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c1), var(--c5));
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.nav-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: .02em;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.nav-cta:hover { opacity: .8; }
+
+/* ── HERO ── */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px 64px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c5);
+  margin-bottom: 24px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--c5);
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -.03em;
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.btn-buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 4px 4px 0 var(--c1);
+}
+.btn-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 7px 7px 0 var(--c1);
+}
+
+.btn-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px;
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.btn-demo:hover { border-color: var(--ink); }
+
+/* ── STACK PILLS ── */
+.stack {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Mono', monospace;
+  border: 1.5px solid;
+}
+.sp1 { color: var(--c4); border-color: var(--c4); background: #118ab20f; }
+.sp2 { color: var(--ink); border-color: var(--border); background: #fff; }
+.sp3 { color: #0ea5e9; border-color: #0ea5e950; background: #0ea5e90a; }
+.sp4 { color: var(--c5); border-color: var(--c5); background: #9b5de50f; }
+.sp5 { color: #16a34a; border-color: #16a34a50; background: #16a34a0a; }
+
+/* ── BROWSER MOCKUP ── */
+.mockup-wrap {
+  max-width: 1000px;
+  margin: 64px auto;
+  padding: 0 24px;
+}
+
+.browser {
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.browser-bar {
+  background: #f0ede8;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.browser-dots { display: flex; gap: 6px; }
+.browser-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.bd1 { background: #ff5f57; }
+.bd2 { background: #febc2e; }
+.bd3 { background: #28c840; }
+
+.browser-url {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.browser-body {
+  background: var(--paper);
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mini blog preview inside browser */
+.mini-colorbar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+}
+
+.mini-header {
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mini-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-nav { display: flex; gap: 16px; }
+.mini-nav span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mini-nav .mn-cta {
+  background: var(--ink);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.mini-ad-bar {
+  background: #f3f0ff;
+  border-bottom: 1px solid #d4c5ff;
+  padding: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: #a89fcc;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: .06em;
+}
+
+.mini-body {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.mini-featured {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.mf-img {
+  background: linear-gradient(135deg, var(--c1), var(--c5));
+  border-radius: 8px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.mf-badge { font-size: 8px; color: var(--c2); font-weight: 700; letter-spacing: .08em; margin-bottom: 4px; }
+.mf-title { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
+.mf-meta { font-size: 9px; opacity: .5; }
+
+.mini-infeed {
+  background: #f3f0ff;
+  border: 1px dashed #d4c5ff;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  font-size: 9px;
+  color: #a89fcc;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 12px;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mini-card {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mc-thumb {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  position: relative;
+}
+.mc1 .mc-thumb { background: linear-gradient(135deg, #ff4d6d14, #f9a03f14); }
+.mc2 .mc-thumb { background: linear-gradient(135deg, #118ab214, #06d6a014); }
+.mc3 .mc-thumb { background: linear-gradient(135deg, #9b5de514, #ff4d6d14); }
+.mc4 .mc-thumb { background: linear-gradient(135deg, #f9a03f14, #9b5de514); }
+
+.mc-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
+.mc1 .mc-bar { background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.mc2 .mc-bar { background: linear-gradient(90deg, var(--c4), var(--c3)); }
+.mc3 .mc-bar { background: linear-gradient(90deg, var(--c5), var(--c1)); }
+.mc4 .mc-bar { background: linear-gradient(90deg, var(--c2), var(--c5)); }
+
+.mc-body { padding: 8px; }
+.mc-tag { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c1); }
+.mc-title { font-size: 10px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+
+.mini-rect-ad {
+  background: #f3f0ff;
+  border: 1px dashed #d4c5ff;
+  border-radius: 6px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #a89fcc;
+  font-family: 'DM Mono', monospace;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Sidebar mini */
+.mini-sidebar { display: flex; flex-direction: column; gap: 8px; }
+
+.mini-halfpage-ad {
+  background: #f3f0ff;
+  border: 1px dashed #d4c5ff;
+  border-radius: 6px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #a89fcc;
+  font-family: 'DM Mono', monospace;
+  text-align: center;
+  gap: 4px;
+}
+
+.mini-widget {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mini-widget-header {
+  padding: 6px 10px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mini-widget-body { padding: 8px 10px; }
+.mini-pop-item {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  align-items: flex-start;
+}
+.mini-pop-num {
+  font-family: 'Fraunces', serif;
+  font-size: 12px;
+  font-weight: 900;
+  opacity: .15;
+  min-width: 14px;
+}
+.mini-pop-title { font-size: 9px; font-weight: 600; line-height: 1.3; }
+
+/* ── AD MAP SECTION ── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c5);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 14px;
+}
+
+.section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 48px;
+}
+
+/* Ad slots grid */
+.ad-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.ad-slot-card {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  background: #fff;
+  transition: border-color .2s, transform .2s;
+}
+.ad-slot-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.asc-icon { font-size: 28px; margin-bottom: 12px; }
+.asc-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.asc-size {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.asc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.asc-env {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--code-bg);
+  color: var(--c3);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* ── CODE SECTION ── */
+.code-section {
+  background: var(--ink);
+  padding: 80px 0;
+}
+
+.code-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.code-section .section-label { color: var(--c3); }
+.code-section h2 { color: #fff; margin-bottom: 48px; }
+
+.code-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0;
+}
+
+.code-tab {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: rgba(255,255,255,.4);
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: all .15s;
+  border: none;
+  background: transparent;
+}
+.code-tab.active {
+  background: #1e1c2a;
+  color: #fff;
+}
+
+.code-block {
+  background: #1e1c2a;
+  border-radius: 0 12px 12px 12px;
+  padding: 32px;
+  overflow-x: auto;
+}
+
+pre {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--code-text);
+  white-space: pre;
+}
+
+.token-comment { color: #6b6876; }
+.token-key { color: #ff4d6d; }
+.token-string { color: #06d6a0; }
+.token-keyword { color: #9b5de5; }
+.token-fn { color: #f9a03f; }
+.token-type { color: #118ab2; }
+
+/* ── FEATURES GRID ── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 28px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color .2s;
+}
+.feature-card:hover { border-color: var(--ink); }
+
+.fc-icon { font-size: 28px; margin-bottom: 14px; }
+.fc-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.fc-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+/* ── PRICING ── */
+.pricing-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+  background: #fff;
+}
+
+.pricing-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 36px;
+  text-align: center;
+}
+
+.price-label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+.price-amount { font-family: 'Fraunces', serif; font-size: 72px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.price-period { font-size: 14px; opacity: .5; }
+
+.pricing-body { padding: 36px; }
+
+.pricing-items { list-style: none; margin-bottom: 32px; }
+.pricing-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.pi-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--c3), var(--c4));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; margin-top: 2px;
+}
+
+.pricing-cta {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: opacity .2s;
+  box-shadow: 4px 4px 0 var(--c1);
+}
+.pricing-cta:hover { opacity: .85; }
+
+.pricing-note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 2px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.footer-sub { font-size: 13px; color: var(--muted); }
+
+/* ── DIVIDER ── */
+.divider {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .mockup-wrap, .ad-slot-card, .feature-card {
+  animation: fadeUp .5s ease both;
+}
+</style>
+</head>
+<body>
+
+<div class="color-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="logo-dot"></span>
+    Prism
+  </a>
+  <span class="nav-badge">v1.0.0 · Next.js 14</span>
+  <a href="#pricing" class="nav-cta">Buy — $29 →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">⚡ Next.js 14 · App Router · TypeScript</div>
+  <h1>The AdSense blog<br>starter that <em class="gradient-text">earns.</em></h1>
+  <p class="hero-sub">
+    Skip the setup. Get a production-ready Next.js blog with 5 strategically placed AdSense slots, full TypeScript, and SSG out of the box.
+  </p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-buy">Buy for $29 →</a>
+    <a href="#preview" class="btn-demo">↓ See preview</a>
+  </div>
+  <div class="stack">
+    <span class="stack-pill sp1">Next.js 14</span>
+    <span class="stack-pill sp2">TypeScript</span>
+    <span class="stack-pill sp3">Tailwind CSS</span>
+    <span class="stack-pill sp4">App Router</span>
+    <span class="stack-pill sp5">SSG</span>
+  </div>
+</section>
+
+<!-- BROWSER MOCKUP -->
+<div class="mockup-wrap" id="preview">
+  <div class="browser">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="browser-dot bd1"></div>
+        <div class="browser-dot bd2"></div>
+        <div class="browser-dot bd3"></div>
+      </div>
+      <div class="browser-url">
+        🔒 <span>your-blog.vercel.app</span>
+      </div>
+    </div>
+    <div class="browser-body">
+      <div class="mini-colorbar"></div>
+
+      <!-- Mini Header -->
+      <div class="mini-header">
+        <div class="mini-logo">
+          <span class="logo-dot" style="width:7px;height:7px"></span>
+          Prism
+        </div>
+        <div class="mini-nav">
+          <span>Home</span>
+          <span>Topics</span>
+          <span>About</span>
+          <span class="mn-cta">Subscribe</span>
+        </div>
+      </div>
+
+      <!-- Ad bar -->
+      <div class="mini-ad-bar">📢 AdSense Leaderboard 728×90 — top-of-page · highest revenue position</div>
+
+      <!-- Body -->
+      <div class="mini-body">
+        <!-- Main -->
+        <div>
+          <!-- Featured -->
+          <div class="mini-featured">
+            <div class="mf-img">🚀</div>
+            <div>
+              <div class="mf-badge">⭐ FEATURED STORY</div>
+              <div class="mf-title">The Jobs That Will Thrive in the Age of AI</div>
+              <div class="mf-meta">Marcus Webb · 8 min read</div>
+            </div>
+          </div>
+
+          <!-- In-feed ad -->
+          <div class="mini-infeed">📢 AdSense In-Feed — between content (CTR optimized)</div>
+
+          <!-- Grid -->
+          <div class="mini-grid">
+            <div class="mini-card mc1">
+              <div class="mc-thumb">💰<div class="mc-bar"></div></div>
+              <div class="mc-body">
+                <div class="mc-tag">Finance</div>
+                <div class="mc-title">5 Passive Income Streams to Start Now</div>
+              </div>
+            </div>
+            <div class="mini-card mc2">
+              <div class="mc-thumb">🌿<div class="mc-bar"></div></div>
+              <div class="mc-body">
+                <div class="mc-tag">Health</div>
+                <div class="mc-title">The 30-Day Meal Plan That Works</div>
+              </div>
+            </div>
+            <div class="mini-card mc3">
+              <div class="mc-thumb">🎮<div class="mc-bar"></div></div>
+              <div class="mc-body">
+                <div class="mc-tag">Tech</div>
+                <div class="mc-title">Build an App Without Code</div>
+              </div>
+            </div>
+            <div class="mini-card mc4">
+              <div class="mc-thumb">✈️<div class="mc-bar"></div></div>
+              <div class="mc-body">
+                <div class="mc-tag">Lifestyle</div>
+                <div class="mc-title">Travel Twice a Year on $1,000</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rectangle ad -->
+          <div class="mini-rect-ad">📢 AdSense Rectangle 300×250<br>mid-content · highest RPM</div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="mini-sidebar">
+          <div class="mini-halfpage-ad">
+            <span>📢</span>
+            AdSense<br>300×600<br>Sidebar
+          </div>
+          <div class="mini-widget">
+            <div class="mini-widget-header">🔥 Most Read</div>
+            <div class="mini-widget-body">
+              <div class="mini-pop-item">
+                <span class="mini-pop-num">01</span>
+                <span class="mini-pop-title">Jobs in the Age of AI</span>
+              </div>
+              <div class="mini-pop-item">
+                <span class="mini-pop-num">02</span>
+                <span class="mini-pop-title">Passive Income Streams</span>
+              </div>
+              <div class="mini-pop-item">
+                <span class="mini-pop-num">03</span>
+                <span class="mini-pop-title">ChatGPT Work Prompts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AD SLOTS -->
+<section class="section">
+  <p class="section-label">Ad Placements</p>
+  <h2>5 slots. All configured.<br>Nothing to set up.</h2>
+  <p class="section-sub">Every slot reads from environment variables. Drop your AdSense IDs in Vercel and you're live.</p>
+
+  <div class="ad-slots">
+    <div class="ad-slot-card">
+      <div class="asc-icon">📢</div>
+      <div class="asc-name">Leaderboard</div>
+      <div class="asc-size">728 × 90px</div>
+      <div class="asc-desc">Top of every page. Highest viewability score. First impression, highest CPM.</div>
+      <span class="asc-env">AD_SLOT_LEADERBOARD</span>
+    </div>
+    <div class="ad-slot-card">
+      <div class="asc-icon">💰</div>
+      <div class="asc-name">Rectangle</div>
+      <div class="asc-size">300 × 250px</div>
+      <div class="asc-desc">Mid-content placement. Consistently the highest RPM format across all niches.</div>
+      <span class="asc-env">AD_SLOT_RECTANGLE</span>
+    </div>
+    <div class="ad-slot-card">
+      <div class="asc-icon">📌</div>
+      <div class="asc-name">Half Page</div>
+      <div class="asc-size">300 × 600px</div>
+      <div class="asc-desc">Sidebar sticky. Stays in view as readers scroll. Long session = high revenue.</div>
+      <span class="asc-env">AD_SLOT_HALFPAGE</span>
+    </div>
+    <div class="ad-slot-card">
+      <div class="asc-icon">↕️</div>
+      <div class="asc-name">In-Feed</div>
+      <div class="asc-size">Responsive fluid</div>
+      <div class="asc-desc">Native-style between posts. Blends into content feed for maximum CTR.</div>
+      <span class="asc-env">AD_SLOT_INFEED</span>
+    </div>
+    <div class="ad-slot-card">
+      <div class="asc-icon">📝</div>
+      <div class="asc-name">In-Article</div>
+      <div class="asc-size">Responsive fluid</div>
+      <div class="asc-desc">Inside post body, mid-read. High viewability, non-intrusive, great for long-form.</div>
+      <span class="asc-env">AD_SLOT_INARTICLE</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CODE SECTION -->
+<div class="code-section">
+  <div class="code-inner">
+    <p class="section-label">Clean API</p>
+    <h2 style="color:#fff;margin-bottom:48px">Drop in. Done.</h2>
+
+    <div class="code-tabs">
+      <button class="code-tab active">AdUnit.tsx</button>
+      <button class="code-tab">config.ts</button>
+      <button class="code-tab">sitemap.ts</button>
+    </div>
+    <div class="code-block">
+<pre><span class="token-comment">// components/ads/AdUnit.tsx</span>
+<span class="token-comment">// Slot IDs read from env vars — no hardcoding</span>
+
+<span class="token-keyword">import</span> { adConfig } <span class="token-keyword">from</span> <span class="token-string">"@/lib/config"</span>
+
+<span class="token-comment">// Pre-configured components — just drop in</span>
+<span class="token-keyword">export function</span> <span class="token-fn">AdLeaderboard</span>() { <span class="token-comment">/* 728×90 */</span> }
+<span class="token-keyword">export function</span> <span class="token-fn">AdRectangle</span>()   { <span class="token-comment">/* 300×250 — highest RPM */</span> }
+<span class="token-keyword">export function</span> <span class="token-fn">AdHalfPage</span>()    { <span class="token-comment">/* 300×600 — sidebar */</span> }
+<span class="token-keyword">export function</span> <span class="token-fn">AdInFeed</span>()      { <span class="token-comment">/* fluid — between posts */</span> }
+<span class="token-keyword">export function</span> <span class="token-fn">AdInArticle</span>()   { <span class="token-comment">/* fluid — inside post body */</span> }
+
+<span class="token-comment">// Not configured? Renders a labeled placeholder — no errors.</span>
+<span class="token-keyword">if</span> (!adConfig.isEnabled) {
+  <span class="token-keyword">return</span> &lt;<span class="token-type">Placeholder</span> format={format} /&gt;
+}
+
+<span class="token-comment">// Usage — anywhere in your JSX:</span>
+&lt;<span class="token-type">AdLeaderboard</span> /&gt;
+&lt;<span class="token-type">AdRectangle</span> className=<span class="token-string">"my-8"</span> /&gt;
+&lt;<span class="token-type">AdInFeed</span> className=<span class="token-string">"h-[100px]"</span> /&gt;</pre>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <p class="section-label">What's Included</p>
+  <h2>Everything you need.<br>Nothing you don't.</h2>
+  <p class="section-sub" style="margin-bottom:48px">Built with the decisions already made so you can focus on content.</p>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="fc-icon">⚡</div>
+      <div class="fc-title">Next.js 14 App Router</div>
+      <div class="fc-desc">Latest Next.js with full SSG via <code>generateStaticParams</code>. ISR-ready for CMS integration.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔷</div>
+      <div class="fc-title">TypeScript Strict</div>
+      <div class="fc-desc">Full strict mode. All components, helpers, and types are properly typed end-to-end.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🗺️</div>
+      <div class="fc-title">Auto Sitemap + Robots</div>
+      <div class="fc-desc"><code>app/sitemap.ts</code> and <code>app/robots.ts</code> — auto-generated from your posts. Zero config.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔍</div>
+      <div class="fc-title">SEO Metadata</div>
+      <div class="fc-desc">Open Graph, Twitter Card, and per-page metadata via Next.js <code>generateMetadata</code>.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🎨</div>
+      <div class="fc-title">Tailwind CSS</div>
+      <div class="fc-desc">Utility-first styling with a custom 5-color accent system and Fraunces + DM Sans typography.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📦</div>
+      <div class="fc-title">ESLint + Prettier</div>
+      <div class="fc-desc">Pre-configured with <code>next/core-web-vitals</code> and Tailwind class sorting. <code>npm run lint</code> passes clean.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔌</div>
+      <div class="fc-title">CMS-Ready Data Layer</div>
+      <div class="fc-desc">Content from <code>posts.json</code> by default. Swap <code>lib/posts.ts</code> for Contentful, Sanity, or MDX.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🚀</div>
+      <div class="fc-title">Vercel Zero Config</div>
+      <div class="fc-desc">Includes <code>vercel.json</code>. Set env vars, deploy, done. Also works on Netlify and Cloudflare Pages.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <p class="section-label" style="text-align:center">Pricing</p>
+  <h2 style="text-align:center;margin-bottom:48px">One price.<br>Own it forever.</h2>
+
+  <div class="pricing-wrap">
+    <div class="pricing-card">
+      <div class="pricing-header">
+        <div class="price-label">Single Site License</div>
+        <div class="price-amount">$29</div>
+        <div class="price-period">one-time payment</div>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-items">
+          <li><span class="pi-check">✓</span> Full Next.js 14 source code</li>
+          <li><span class="pi-check">✓</span> 5 AdSense slots pre-configured</li>
+          <li><span class="pi-check">✓</span> TypeScript strict + ESLint + Prettier</li>
+          <li><span class="pi-check">✓</span> Auto sitemap.xml + robots.txt</li>
+          <li><span class="pi-check">✓</span> SEO metadata (OG + Twitter Card)</li>
+          <li><span class="pi-check">✓</span> Vercel zero-config deploy</li>
+          <li><span class="pi-check">✓</span> CMS-ready data layer</li>
+          <li><span class="pi-check">✓</span> Lifetime updates</li>
+        </ul>
+        <a href="#" class="pricing-cta">Buy on Sellfy →</a>
+        <p class="pricing-note">Single-site license · Instant download · No subscription</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span class="logo-dot"></span>
+    Prism Blog
+  </div>
+  <p class="footer-sub">Next.js 14 AdSense Starter · Built for developers who want to earn.</p>
+</footer>
+
+</body>
+</html>
